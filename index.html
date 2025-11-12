@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Rock Paper Scissors</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #fff;
+        text-align: center;
+        margin: 0;
+        padding-top: 100px;
+      }
+
+      .panel {
+        display: none;
+        background: white;
+        width: 320px;
+        margin: auto;
+        padding: 30px;
+        border-radius: 10px;
+      }
+
+      button {
+        padding: 10px 20px;
+        margin: 5px;
+        font-size: 16px;
+        border: none;
+        background-color: #007bff;
+        color: white;
+      }
+
+      button:hover {
+        background-color: #0056b3;
+      }
+
+      #resultText {
+        font-size: 22px;
+        margin-top: 20px;
+      }
+
+      #choicesDisplay {
+        margin-top: 15px;
+        font-size: 18px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!--  PANEL 1 -->
+    <div id="startPanel" class="panel" style="display: block;">
+      <h1>Rock Paper Scissors</h1>
+      <button onclick="startGame()">Start Game</button>
+    </div>
+
+    <!--  PANEL 2 -->
+    <div id="gamePanel" class="panel">
+      <h1>Make Your Choice</h1>
+      <div>
+        <button onclick="play('rock')"> Rock</button>
+        <button onclick="play('paper')"> Paper</button>
+        <button onclick="play('scissors')">Scissors</button>
+      </div>
+    </div>
+
+    <!-- PANEL 3 -->
+    <div id="resultPanel" class="panel">
+      <h1>Result</h1>
+      <div id="choicesDisplay"></div>
+      <div id="resultText"></div>
+      <div>
+        <button onclick="restartGame()">Play Again</button>
+        <button onclick="goHome()">Back to Home</button>
+      </div>
+    </div>
+
+    <script>
+      function startGame() {
+        document.getElementById("startPanel").style.display = "none";
+        document.getElementById("gamePanel").style.display = "block";
+      }
+
+      function play(userChoice) {
+        const choices = ["rock", "paper", "scissors"];
+        const computerChoice = choices[Math.floor(Math.random() * 3)];
+
+        let result = "";
+
+        if (userChoice === computerChoice) {
+          result = "Tie!";
+        } else if (
+          (userChoice === "rock" && computerChoice === "scissors") ||
+          (userChoice === "paper" && computerChoice === "rock") ||
+          (userChoice === "scissors" && computerChoice === "paper")
+        ) {
+          result = "You win";
+        } else {
+          result = "You lose";
+        }
+
+        // Update the result panel
+        document.getElementById("gamePanel").style.display = "none";
+        document.getElementById("resultPanel").style.display = "block";
+        document.getElementById("choicesDisplay").innerHTML =
+          "You chose: <b>" +
+          userChoice +
+          "</b><br>Computer chose: <b>" +
+          computerChoice +
+          "</b>";
+        document.getElementById("resultText").innerHTML = result;
+      }
+
+      function restartGame() {
+        document.getElementById("resultPanel").style.display = "none";
+        document.getElementById("gamePanel").style.display = "block";
+      }
+
+      function goHome() {
+        document.getElementById("resultPanel").style.display = "none";
+        document.getElementById("startPanel").style.display = "block";
+        document.getElementById("choicesDisplay").innerHTML = "";
+        document.getElementById("resultText").innerHTML = "";
+      }
+    </script>
+  </body>
+</html>
